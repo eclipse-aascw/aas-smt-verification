@@ -103,18 +103,20 @@ def main() -> None:
     # NOTE (mristin):
     # We check for the license.
     init_license = module.__license__
-    pyproject_license = ""
-
-    for classifier in pyproject_data["project"]["classifiers"]:
-        if classifier.startswith("License"):
-            pyproject_license = classifier
-            break
+    pyproject_license = pyproject_data["project"].get("license", "")
 
     if init_license != pyproject_license:
         errors.append(
             f"License mismatch: __init__.py has {init_license!r}, "
-            f"pyproject.toml classifiers have {pyproject_license!r}"
+            f"pyproject.toml has {pyproject_license!r}"
         )
+
+    for classifier in pyproject_data["project"]["classifiers"]:
+        if classifier.startswith("License"):
+            errors.append(
+                f"pyproject.toml has a deprecated license classifier "
+                f"{classifier!r}; use the SPDX expression in project.license"
+            )
 
     if len(errors) > 0:
         errors_str = "\n".join(errors)

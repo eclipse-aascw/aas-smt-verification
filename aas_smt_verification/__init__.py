@@ -6,5 +6,5 @@
 
 __version__ = "1.0.0rc1"
 __author__ = "Marko Ristin"
-__license__ = "License :: OSI Approved :: MIT License"
+__license__ = "MIT"
 __status__ = "Production/Stable"
