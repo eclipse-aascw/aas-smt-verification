@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 aas-smt-verification AUTHORS
+#
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aas-smt-verification"
+# NOTE (mristin):
+# Do not forget to sync with __init__.py!
+version = "1.0.0rc1"
+description = "Run a battery of checks on an AAS Submodel Template."
+readme = "README.rst"
+authors = [
+    {name = "Marko Ristin", email = "marko@ristin.ch"}
+]
+license = {text = "MIT"}
+keywords = ["asset administration shell", "submodel template", "verification", "industry 4.0", "industrie 4.0", "i4.0"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "icontract>=2.7.3,<3",
+    "aas-core3.0>=1.1.2,<2",
+    "aas-core3.1>=1.0.0,<2",
+    "aas-core3.2>=1.0.0rc2,<2",
+    "aas-package3==1.0.0rc1",
+    "aas-smt-lint==1.0.0rc2",
+    "aas-smt-verification-with-llms==1.0.0rc5",
+]
+
+[project.urls]
+Homepage = "https://github.com/eclipse-aascw/aas-smt-verification"
+
+[project.scripts]
+aas-smt-verification = "aas_smt_verification.main:entry_point"
+
+[tool.setuptools.packages.find]
+include = ["aas_smt_verification"]
+# NOTE (mristin):
+# The ``exclude`` here refers to the module names, not filesystem paths!
+exclude = ["dev"]
+
+[tool.setuptools.package-data]
+aas_smt_verification = ["py.typed"]

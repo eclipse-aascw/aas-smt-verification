@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 aas-smt-verification AUTHORS
+#
+# SPDX-License-Identifier: MIT
+
+version = 1
+
+# Prose and metadata where a header would end up in the rendered output
+# (e.g., README shown on PyPI and GitHub) or which can not carry a comment.
+[[annotations]]
+path = [
+    ".gitignore",
+    "AUTHORS",
+    "README.rst",
+    "CONTRIBUTING.rst",
+    "aas_smt_verification/py.typed",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 aas-smt-verification AUTHORS"
+SPDX-License-Identifier = "MIT"
